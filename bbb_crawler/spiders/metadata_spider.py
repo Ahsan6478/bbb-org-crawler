@@ -34,3 +34,31 @@ def fetch_entity_ids():
 
     logger.info("Found %d entity IDs", len(entity_ids))
     return entity_ids
+
+
+def fetch_states():
+    """Fetch list of US states available for filtering on BBB search.
+
+    Returns:
+        List of state code strings.
+    """
+    params = DEFAULT_SEARCH_PARAMS.copy()
+    params["filter_category"] = "85354-000"
+    params["find_id"] = "60226-000"
+    params["page"] = "1"
+    params["touched"] = "1"
+
+    query = "&".join(f"{k}={v}" for k, v in params.items())
+    url = f"{SEARCH_URL}?{query}"
+
+    response = fetch_page(url)
+    if not response:
+        logger.error("Failed to fetch states list")
+        return []
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    inputs = soup.find_all("input", {"name": "filter_state"})
+    states = [tag["value"] for tag in inputs]
+
+    logger.info("Found %d states", len(states))
+    return states
