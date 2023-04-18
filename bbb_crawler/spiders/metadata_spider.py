@@ -1,4 +1,8 @@
-"""Spider to fetch metadata: entity IDs and US state lists from BBB.org."""
+"""Spider to fetch metadata: entity IDs and US state lists from BBB.org.
+
+Provides functions to discover available business categories
+and US states for targeted crawling.
+"""
 
 import logging
 
