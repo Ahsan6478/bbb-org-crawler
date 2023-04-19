@@ -1,4 +1,8 @@
-"""Spider to crawl business listing URLs from BBB search result pages."""
+"""Spider to crawl business listing URLs from BBB search result pages.
+
+Handles pagination automatically and deduplicates links
+across multiple search queries.
+"""
 
 import logging
 
