@@ -1,4 +1,8 @@
-"""Spider to scrape detailed business information from BBB profile pages."""
+"""Spider to scrape detailed business information from BBB profile pages.
+
+Extracts structured data, ratings, and business metadata
+from individual BBB business profiles.
+"""
 
 import json
 import logging
