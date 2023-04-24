@@ -1,4 +1,8 @@
-"""Flatten nested JSON structures into flat dictionaries."""
+"""Flatten nested JSON structures into flat dictionaries.
+
+Recursively converts nested dicts and lists into single-level
+dictionaries with underscore-separated compound keys.
+"""
 
 import logging
 
