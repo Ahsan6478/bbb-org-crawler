@@ -1,4 +1,8 @@
-"""Export scraped BBB data to CSV files."""
+"""Export scraped BBB data to CSV files.
+
+Flattens nested JSON records and exports to CSV with
+priority columns (rating, website) positioned early.
+"""
 
 import os
 import logging
